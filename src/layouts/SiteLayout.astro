@@ -38,7 +38,7 @@ const { title = "WAKANDA STITCHES — Modern African Luxury", description = "Mod
         gsap.from(".hero-frame", { opacity: 0, y: 28, duration: 1, delay: 0.25, ease: "power3.out" });
 
         const revealTargets = gsap.utils.toArray<HTMLElement>(
-          ".intro-grid, .story-card, .craft-copy, .collection-row, .about-copy, .about-values > div, .steps article, .contact-copy, .enquiry-form"
+          ".intro-grid, .story-card, .craft-copy, .collection-row, .about-copy, .about-values > div, .steps article, .contact-copy, .enquiry-form, .piece-card, .practice, .chapter, .prep-list article, .faq-list details, .material-note"
         );
         revealTargets.forEach((element) => {
           gsap.from(element, {

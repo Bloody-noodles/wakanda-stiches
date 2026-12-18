@@ -2,6 +2,7 @@
   let open = false;
   const links = [
     { label: "Collections", href: "/collections" },
+    { label: "Lookbook", href: "/lookbook" },
     { label: "Menswear", href: "/collections/menswear" },
     { label: "Womenswear", href: "/collections/womenswear" },
     { label: "Bespoke", href: "/bespoke" },

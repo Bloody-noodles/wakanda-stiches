@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 @font-face {
   font-family: "Remixa Test";
   src: url("../../RemixaTest-Light-BF649a5c11e5270.otf") format("opentype");
@@ -40,8 +42,6 @@
   font-weight: 900;
   font-display: swap;
 }
-
-@import "tailwindcss";
 
 :root {
   color-scheme: light;

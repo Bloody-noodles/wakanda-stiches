@@ -30,7 +30,7 @@
 
 <header class="site-header">
   <a class="wordmark display-type" href="/" aria-label="Wakanda Stitches home">WAKANDA<br />STITCHES<span>®</span></a>
-  <nav id="primary-navigation" class:open aria-label="Main navigation" aria-hidden={!open && undefined}>
+  <nav id="primary-navigation" class:open aria-label="Main navigation">
     {#each links as link}
       <a href={link.href} aria-current={currentPath === link.href ? "page" : undefined} onclick={closeMenu}>{link.label}</a>
     {/each}

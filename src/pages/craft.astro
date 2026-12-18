@@ -20,7 +20,7 @@ const practices = [
   <section class="practice-list page-gutter">
     <div class="practice-heading"><p class="eyebrow">MATERIALS & METHODS / 001—003</p><h2 class="display-type">A CLOSER<br /><i>LOOK.</i></h2></div>
     {practices.map((item) => <article class="practice">
-      <div class="practice-image"><img src={`https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=1400&q=85`} alt={item.alt} loading="lazy" /><span>{item.number}</span></div>
+      <div class="practice-image"><img src={item.image.startsWith("https://") ? item.image : `https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=1400&q=85`} alt={item.alt} loading="lazy" /><span>{item.number}</span></div>
       <div class="practice-copy"><p class="eyebrow">{item.note}</p><h3 class="display-type">{item.name}<i>.</i></h3><span class="practice-kicker">{item.title}</span><p>{item.copy}</p></div>
     </article>)}
   </section>

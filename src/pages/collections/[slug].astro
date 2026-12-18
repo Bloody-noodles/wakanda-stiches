@@ -1,7 +1,7 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 
-export function getStaticPaths() {\n  const collections = {
+const collections = {
   menswear: {
     name: "Menswear", intro: "A confident expression of Nigerian identity.",
     text: "From the architectural sweep of the agbada to the precision of a beautifully cut senator set, our menswear honours the codes of traditional dressing while giving them a distinctly contemporary point of view. Considered, assured and unmistakably rooted.",
@@ -41,9 +41,9 @@ export function getStaticPaths() {\n  const collections = {
 };
 
 export function getStaticPaths() {
-  return Object.entries(collections).map(([slug, collection]) => ({ params: { slug }, props: { collection } }));
+  return ["menswear", "womenswear", "occasionwear"].map((slug) => ({ params: { slug } }));
 }
-const { collection } = Astro.props;
+const collection = collections[Astro.params.slug];
 const { name, intro, text, image, position, signature, note, material, pieces } = collection;
 ---
 <SiteLayout title={`${name} — WAKANDA STITCHES`} description={`${intro} Discover the ${name.toLowerCase()} collection by WAKANDA STITCHES, rooted in Nigerian craftsmanship and made to measure.`}>

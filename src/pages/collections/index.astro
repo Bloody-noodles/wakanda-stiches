@@ -9,7 +9,7 @@ const collections=[
 <SiteLayout title="Collections — WAKANDA STITCHES">
 <main class="page-gutter collection-page">
   <div class="page-intro"><p class="eyebrow">THE WAKANDA WARDROBE / 2026</p><h1 class="display-type">A STUDY IN<br /><i>IDENTITY.</i></h1><p>Distinct expressions. One point of view. Explore the collections shaped by culture, craft and the character of the person wearing them.</p></div>
-  <div class="collection-list">{collections.map((item)=><a class="collection-row" href={`/collections/${item.slug}`}><div class="row-image"><img src={`https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=1100&q=85`} alt={item.name} loading="lazy" /></div><div class="row-copy"><span class="eyebrow">{item.number} / COLLECTION</span><h2 class="display-type">{item.name}<i>.</i></h2><p class="sub">{item.sub}</p><p class="detail">{item.detail}</p><span class="row-arrow">EXPLORE <b>↗</b></span></div></a>)}</div>
+  <div class="collection-list">{collections.map((item)=><a class="collection-row" href={`/collections/${item.slug}`}><div class="row-image"><img src={item.image.startsWith("https://") ? item.image : `https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=1100&q=85`} alt={item.name} loading="lazy" /></div><div class="row-copy"><span class="eyebrow">{item.number} / COLLECTION</span><h2 class="display-type">{item.name}<i>.</i></h2><p class="sub">{item.sub}</p><p class="detail">{item.detail}</p><span class="row-arrow">EXPLORE <b>↗</b></span></div></a>)}</div>
 </main>
 </SiteLayout>
 <style>

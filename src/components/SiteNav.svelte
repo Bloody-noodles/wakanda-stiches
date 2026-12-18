@@ -58,6 +58,7 @@
   .wordmark{font-size:1.05rem;line-height:.82;flex-shrink:0}.wordmark span{font:500 .48rem Arial,sans-serif;vertical-align:top;margin-left:.2rem}
   nav{display:flex;align-items:center;gap:clamp(1.2rem,3vw,3.3rem)}nav a,.header-cta{font-size:.7rem;transition:opacity .2s ease}
   nav a:hover,.header-cta:hover{opacity:.55}
+  nav a:focus-visible,.header-cta:focus-visible,.menu-toggle:focus-visible{outline:2px solid var(--forest);outline-offset:5px}
   nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
   .header-cta{border-bottom:1px solid var(--ink);padding-bottom:.5rem;white-space:nowrap}.header-cta span{margin-left:1.1rem}
   .menu-toggle,.mobile-consult{display:none}

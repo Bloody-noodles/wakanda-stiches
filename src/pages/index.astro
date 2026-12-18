@@ -1,9 +1,9 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 const stories = [
-  { number: "01", title: "The Modern Agbada", text: "A new language for a timeless silhouette.", href: "/collections/menswear", image: "photo-1617137968427-85924c800a22" },
-  { number: "02", title: "The Art of Occasion", text: "Pieces made to hold a room — and a memory.", href: "/collections/occasionwear", image: "photo-1539109136881-3be0616acf4b" },
-  { number: "03", title: "Women of Form", text: "Sculptural, expressive, sophisticated.", href: "/collections/womenswear", image: "photo-1534528741775-53994a69daeb" }
+  { number: "01", title: "The Modern Agbada", text: "A new language for a timeless silhouette.", href: "/collections/menswear", image: "https://images.unsplash.com/photo-1788035963223-06abb95a1289?auto=format&fit=crop&w=1800&q=88" },
+  { number: "02", title: "The Art of Occasion", text: "Pieces made to hold a room — and a memory.", href: "/collections/occasionwear", image: "https://images.pexels.com/photos/28119483/pexels-photo-28119483/free-photo-of-yoruba-bride.jpeg?auto=compress&cs=tinysrgb&w=1600" },
+  { number: "03", title: "Women of Form", text: "Sculptural, expressive, sophisticated.", href: "/collections/womenswear", image: "https://images.pexels.com/photos/31848944/pexels-photo-31848944/free-photo-of-nigerian-woman-in-traditional-aso-oke-attire.jpeg?auto=compress&cs=tinysrgb&w=1600" }
 ];
 ---
 <SiteLayout>
@@ -12,7 +12,7 @@ const stories = [
       <div class="hero-meta"><span><i></i> NIGERIAN CRAFT · CONTEMPORARY FORM</span><span>EST. MMXXIV — LAGOS, NIGERIA</span></div>
       <div class="hero-title-row"><h1 class="display-type">MADE OF<br /><em>HERITAGE.</em></h1><p class="hero-note">A considered expression of African identity. Tailored with intention, shaped by culture, made for the now.</p></div>
       <a class="hero-frame" href="/collections" aria-label="Explore the Wakanda Stitches collections">
-        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2200&q=88" alt="Fashion editorial portrait in a sculptural contemporary outfit" fetchpriority="high" />
+        <img src="https://images.unsplash.com/https://images.pexels.com/photos/28119483/pexels-photo-28119483/free-photo-of-yoruba-bride.jpeg?auto=compress&cs=tinysrgb&w=1600?auto=format&fit=crop&w=2200&q=88" alt="Fashion editorial portrait in a sculptural contemporary outfit" fetchpriority="high" />
         <div class="frame-shade"></div><span class="frame-index">01 / THE WAKANDA EDIT</span><span class="frame-stamp">A NEW<br />AFRICAN<br /><i>POISE.</i></span><span class="frame-bottom">ROOTED IN CULTURE.</span><span class="frame-bottom right">BUILT FOR TOMORROW.</span><span class="frame-cta">EXPLORE THE COLLECTIONS <b>↗</b></span>
       </a>
       <div class="hero-foot"><span>MODERN AFRICAN LUXURY</span><span>CRAFTED IN NIGERIA</span><span>01 — 04</span></div>
@@ -31,7 +31,7 @@ const stories = [
       <div class="story-grid">{stories.map((story) => <a class="story-card" href={story.href}><div class="story-image"><img src={`https://images.unsplash.com/${story.image}?auto=format&fit=crop&w=1000&q=85`} alt={story.title} loading="lazy" /><span>{story.number}</span></div><div class="story-info"><div><h3>{story.title}</h3><p>{story.text}</p></div><b>↗</b></div></a>)}</div>
     </section>
     <section class="craft-band">
-      <div class="craft-image"><img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=1500&q=85" alt="Close detail of richly textured textile and tailoring" loading="lazy" /></div>
+      <div class="craft-image"><img src="https://images.unsplash.com/https://images.pexels.com/photos/31568794/pexels-photo-31568794/free-photo-of-colorful-traditional-nigerian-attire-detail.jpeg?auto=compress&cs=tinysrgb&w=1400?auto=format&fit=crop&w=1500&q=85" alt="Close detail of richly textured textile and tailoring" loading="lazy" /></div>
       <div class="craft-copy"><p class="eyebrow">03 / THE HAND BEHIND THE WORK</p><h2 class="display-type">MADE BY<br /><i>HAND.</i><br />WORN WITH<br />PURPOSE.</h2><p>From the first conversation to the final fitting, bespoke is a collaboration. We listen, interpret, cut, shape and refine — until the garment feels like it could belong to no one else.</p><a class="light-link" href="/bespoke">THE BESPOKE EXPERIENCE <span>↗</span></a></div>
     </section>
     <section class="closing page-gutter"><p class="eyebrow">YOUR STORY. YOUR MEASURE.</p><h2 class="display-type">LET'S MAKE<br /><i>IT YOURS.</i></h2><a class="closing-link" href="/contact">BOOK A PRIVATE CONSULTATION <span>↗</span></a></section>

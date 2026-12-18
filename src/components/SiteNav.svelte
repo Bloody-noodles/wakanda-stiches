@@ -10,6 +10,7 @@
     { label: "Craft", href: "/craft" },
     { label: "Menswear", href: "/collections/menswear" },
     { label: "Womenswear", href: "/collections/womenswear" },
+    { label: "Occasionwear", href: "/collections/occasionwear" },
     { label: "Bespoke", href: "/bespoke" },
     { label: "Our story", href: "/about" }
   ];
@@ -50,7 +51,7 @@
   nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
   .header-cta{border-bottom:1px solid var(--ink);padding-bottom:.5rem;white-space:nowrap}.header-cta span{margin-left:1.1rem}
   .menu-toggle,.mobile-consult{display:none}
-  @media(max-width:760px){
+  @media(max-width:900px){
     .site-header{height:78px}.header-cta{display:none}
     .menu-toggle{display:flex;width:42px;height:42px;border:0;background:transparent;flex-direction:column;justify-content:center;gap:6px;align-items:center;cursor:pointer}
     .menu-toggle span{width:22px;height:1px;background:var(--ink);transition:transform .2s}

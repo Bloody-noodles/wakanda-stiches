@@ -1,9 +1,9 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 const chapters = [
-  { number: "01", title: "THE NEW CEREMONY", category: "OCCASION / 2026", copy: "A modern reading of celebration dressing — sculptural lines, considered volume and the quiet confidence of a beautifully made entrance.", image: "https://images.pexels.com/photos/28119483/pexels-photo-28119483/free-photo-of-yoruba-bride.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Nigerian bride in traditional attire with adire fabric and lace veil", position: "center 24%", className: "chapter-wide" },
-  { number: "02", title: "A STUDY IN PRESENCE", category: "MENSWEAR / 2026", copy: "The language of the agbada and the senator, reinterpreted through proportion, texture and a sharper contemporary eye.", image: "https://images.unsplash.com/photo-1788035963223-06abb95a1289?auto=format&fit=crop&w=1800&q=88", alt: "Man wearing a green patterned agbada and cap", position: "center 26%", className: "chapter-offset" },
-  { number: "03", title: "SOFT POWER", category: "WOMENSWEAR / 2026", copy: "Expressive femininity with structure beneath it. A dialogue between fluid movement, confident form and the richness of Nigerian occasion dressing.", image: "https://images.pexels.com/photos/31848944/pexels-photo-31848944/free-photo-of-nigerian-woman-in-traditional-aso-oke-attire.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Woman wearing traditional Nigerian Aso-Oke attire with jewellery", position: "center 30%", className: "chapter-tall" }
+  { number: "01", title: "THE NEW CEREMONY", category: "OCCASION / 2026", copy: "A modern reading of celebration dressing — sculptural lines, considered volume and the quiet confidence of a beautifully made entrance.", image: "https://images.pexels.com/photos/28119483/pexels-photo-28119483/free-photo-of-yoruba-bride.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Nigerian bride in traditional attire with adire fabric and lace veil", position: "center 24%", className: "chapter-wide", href: "/collections/occasionwear" },
+  { number: "02", title: "A STUDY IN PRESENCE", category: "MENSWEAR / 2026", copy: "The language of the agbada and the senator, reinterpreted through proportion, texture and a sharper contemporary eye.", image: "https://images.unsplash.com/photo-1788035963223-06abb95a1289?auto=format&fit=crop&w=1800&q=88", alt: "Man wearing a green patterned agbada and cap", position: "center 26%", className: "chapter-offset", href: "/collections/menswear" },
+  { number: "03", title: "SOFT POWER", category: "WOMENSWEAR / 2026", copy: "Expressive femininity with structure beneath it. A dialogue between fluid movement, confident form and the richness of Nigerian occasion dressing.", image: "https://images.pexels.com/photos/31848944/pexels-photo-31848944/free-photo-of-nigerian-woman-in-traditional-aso-oke-attire.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Woman wearing traditional Nigerian Aso-Oke attire with jewellery", position: "center 30%", className: "chapter-tall", href: "/collections/womenswear" }
 ];
 ---
 <SiteLayout title="The Lookbook — WAKANDA STITCHES" description="An editorial view of modern African luxury, Nigerian occasion dressing and contemporary couture by Wakanda Stitches.">
@@ -15,7 +15,7 @@ const chapters = [
   </header>
   <section class="lookbook-index page-gutter" aria-label="Lookbook stories">
     {chapters.map((chapter) => <article class={`chapter ${chapter.className}`}>
-      <a class="chapter-image" href="/collections" aria-label={`Explore collections: ${chapter.title}`}>
+      <a class="chapter-image" href={chapter.href} aria-label={`Explore ${chapter.title} collection`}>
         <img src={chapter.image.startsWith("https://") ? chapter.image : `https://images.unsplash.com/${chapter.image}?auto=format&fit=crop&w=1800&q=88`} alt={chapter.alt} style={`--image-focus:${chapter.position ?? "center 30%"}`} loading="lazy" />
         <span class="image-number">{chapter.number} / 03</span><span class="image-open">DISCOVER THE COLLECTION ↗</span>
       </a>

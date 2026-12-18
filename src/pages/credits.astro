@@ -23,7 +23,7 @@ const credits = [
   <section class="credits-list">
     <div class="credits-head"><span>PHOTOGRAPHER</span><span>IMAGE / SOURCE</span></div>
     {credits.map(([name, subject, url, source], index) => <article class="credit-row">
-      <span class="credit-number">0{index + 1}</span><strong>{name}</strong><div><p>{subject}</p><a href={url} target="_blank" rel="noreferrer">{source} · VIEW ORIGINAL ↗</a></div>
+      <span class="credit-number">{String(index + 1).padStart(2, "0")}</span><strong>{name}</strong><div><p>{subject}</p><a href={url} target="_blank" rel="noreferrer">{source} · VIEW ORIGINAL ↗</a></div>
     </article>)}
   </section>
   <section class="type-credit">

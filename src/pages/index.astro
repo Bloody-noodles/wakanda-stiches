@@ -1,0 +1,83 @@
+---
+import "../styles/global.css";
+
+const navigation = [
+  { label: "Collections", href: "/collections" },
+  { label: "Bespoke", href: "/bespoke" },
+  { label: "Our Story", href: "/about" },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f1eee6" />
+    <meta name="description" content="Wakanda Stitches — Modern African luxury and contemporary couture, rooted in Nigerian craftsmanship." />
+    <title>WAKANDA STITCHES — Modern African Luxury</title>
+  </head>
+  <body>
+    <header class="site-header page-gutter">
+      <a class="wordmark display-type" href="/" aria-label="Wakanda Stitches home">WAKANDA<br />STITCHES<span>®</span></a>
+      <nav aria-label="Main navigation">
+        {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+      </nav>
+      <a class="header-cta" href="/contact">Book a consultation <span>↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero page-gutter">
+        <div class="hero-kicker"><span></span> NIGERIAN CRAFT · CONTEMPORARY FORM</div>
+        <div class="hero-heading">
+          <h1 class="display-type">MADE OF<br /><em>HERITAGE.</em></h1>
+          <p class="hero-note">A considered expression of African identity. Tailored with intention, shaped by culture, made for the now.</p>
+        </div>
+        <div class="hero-image" role="img" aria-label="Editorial fashion campaign image placeholder">
+          <div class="image-index">01 / THE WAKANDA EDIT</div>
+          <div class="image-caption"><span>ROOTED IN CULTURE.</span><span>BUILT FOR TOMORROW.</span></div>
+          <div class="image-credit">CAMPAIGN IMAGE TO BE ART-DIRECTED</div>
+        </div>
+        <div class="hero-bottom">
+          <span>MODERN AFRICAN LUXURY</span>
+          <span class="hero-bottom-center">CRAFTED IN NIGERIA</span>
+          <a href="/collections">EXPLORE THE COLLECTIONS <span>↓</span></a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  .site-header { min-height: 104px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; border-bottom: 1px solid var(--line); }
+  .wordmark { font-size: 1.05rem; line-height: .83; }
+  .wordmark span { font: 500 .48rem Arial, sans-serif; vertical-align: top; margin-left: .2rem; }
+  nav { display: flex; gap: clamp(1.5rem, 4vw, 4.5rem); font-size: .72rem; }
+  nav a, .header-cta { transition: opacity .2s ease; }
+  nav a:hover, .header-cta:hover { opacity: .55; }
+  .header-cta { font-size: .72rem; border-bottom: 1px solid var(--ink); padding-bottom: .45rem; }
+  .header-cta span { margin-left: 1.2rem; }
+  .hero { padding-top: clamp(2.5rem, 5vw, 5rem); }
+  .hero-kicker { display: flex; align-items: center; gap: .65rem; font-size: .61rem; letter-spacing: .16em; }
+  .hero-kicker span { width: 7px; height: 7px; border-radius: 50%; background: var(--forest); }
+  .hero-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
+  h1 { margin: 2.1rem 0 1.5rem; font-size: clamp(5rem, 13.6vw, 13.5rem); line-height: .76; }
+  h1 em { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.09em; }
+  .hero-note { max-width: 235px; margin: 0 2vw 2rem 0; font: italic 1rem/1.45 Georgia, serif; }
+  .hero-image { position: relative; min-height: clamp(300px, 48vw, 650px); background: linear-gradient(110deg, rgba(23,27,60,.12), rgba(23,27,60,0) 55%), var(--forest); color: var(--ivory); display: flex; flex-direction: column; justify-content: space-between; padding: 1.2rem; overflow: hidden; }
+  .image-index, .image-credit { font-size: .58rem; letter-spacing: .14em; }
+  .image-caption { display: flex; justify-content: space-between; font-size: clamp(.7rem, 1.2vw, 1rem); letter-spacing: .12em; }
+  .image-credit { position: absolute; right: 1.2rem; top: 1.2rem; opacity: .65; }
+  .hero-bottom { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .58rem; letter-spacing: .12em; }
+  .hero-bottom a span { margin-left: 1.1rem; }
+  @media (max-width: 680px) {
+    .site-header { min-height: 82px; gap: 1rem; }
+    nav { display: none; }
+    .header-cta { font-size: .62rem; }
+    .hero-heading { display: block; }
+    h1 { font-size: clamp(4.3rem, 19vw, 7rem); margin-top: 2.6rem; }
+    .hero-note { margin: 2rem 0; max-width: 260px; }
+    .hero-image { min-height: 430px; }
+    .hero-bottom-center { display: none; }
+    .hero-bottom { font-size: .5rem; }
+  }
+</style>

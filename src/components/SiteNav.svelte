@@ -3,6 +3,7 @@
   const links = [
     { label: "Collections", href: "/collections" },
     { label: "Lookbook", href: "/lookbook" },
+    { label: "Craft", href: "/craft" },
     { label: "Menswear", href: "/collections/menswear" },
     { label: "Womenswear", href: "/collections/womenswear" },
     { label: "Bespoke", href: "/bespoke" },

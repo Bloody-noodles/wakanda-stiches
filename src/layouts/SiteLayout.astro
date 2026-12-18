@@ -5,7 +5,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 const { title = "WAKANDA STITCHES — Modern African Luxury", description = "Modern African luxury and contemporary couture, rooted in Nigerian craftsmanship." } = Astro.props;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-NG">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -17,9 +17,15 @@ const { title = "WAKANDA STITCHES — Modern African Luxury", description = "Mod
       .skip-link:focus{transform:translateY(0)}
     </style>
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WAKANDA STITCHES" />
+    <meta property="og:locale" content="en_NG" />
+    <meta property="og:image" content="https://images.pexels.com/photos/31848944/pexels-photo-31848944/free-photo-of-nigerian-woman-in-traditional-aso-oke-attire.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop" />
+    <meta property="og:image:alt" content="Nigerian woman in traditional Aso-Oke attire" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <link rel="preconnect" href="https://images.unsplash.com" />
     <link rel="preconnect" href="https://images.pexels.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,7 +44,10 @@ const { title = "WAKANDA STITCHES — Modern African Luxury", description = "Mod
 
       gsap.registerPlugin(ScrollTrigger);
 
+      let hasAnimated = false;
       const animatePage = () => {
+        if (hasAnimated) return;
+        hasAnimated = true;
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (reducedMotion) return;
 

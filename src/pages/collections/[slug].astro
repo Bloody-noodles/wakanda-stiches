@@ -64,7 +64,7 @@ const { name, intro, text, image, position, signature, note, material, pieces } 
       <p class="eyebrow">THE WAKANDA WARDROBE / 2026</p>
       <h1 class="display-type">{name}<i>.</i></h1>
       <div class="hero-under"><p class="collection-intro">{intro}</p><span>{signature}</span></div>
-      <div class="collection-visual"><img src={`https://images.unsplash.com/${image}?auto=format&fit=crop&w=2200&q=88`} alt={`${name} fashion editorial by WAKANDA STITCHES`} style={`object-position:${position}`} fetchpriority="high" /><span>THE WAKANDA EDIT / 2026</span></div>
+      <div class="collection-visual"><img src={image.startsWith("https://") ? image : `https://images.unsplash.com/${image}?auto=format&fit=crop&w=2200&q=88`} alt={`${name} fashion editorial by WAKANDA STITCHES`} style={`object-position:${position}`} fetchpriority="high" /><span>THE WAKANDA EDIT / 2026</span></div>
     </section>
     <section class="collection-story page-gutter">
       <div><p class="eyebrow">THE DESIGN LANGUAGE</p><h2 class="display-type">A CULTURE<br />OF <i>DETAIL.</i></h2></div>
@@ -74,7 +74,7 @@ const { name, intro, text, image, position, signature, note, material, pieces } 
       <div class="pieces-heading"><div><p class="eyebrow">01 / SIGNATURE EXPRESSIONS</p><h2 class="display-type">THE PIECES<br /><i>THAT DEFINE IT.</i></h2></div><p>Every garment begins with a conversation. These are the forms we return to, reinterpret and make entirely your own.</p></div>
       <div class="piece-grid">
         {pieces.map((piece, index) => <article class="piece-card">
-          <div class="piece-image"><img src={`https://images.unsplash.com/${piece.image}?auto=format&fit=crop&w=1000&q=85`} alt={piece.title + " editorial reference"} loading="lazy" /><span>0{index + 1} / 05</span></div>
+          <div class="piece-image"><img src={piece.image.startsWith("https://") ? piece.image : `https://images.unsplash.com/${piece.image}?auto=format&fit=crop&w=1000&q=85`} alt={piece.title + " editorial reference"} loading="lazy" /><span>0{index + 1} / 05</span></div>
           <div class="piece-meta"><h3>{piece.title}</h3><span>{piece.finish}</span></div><p>{piece.detail}</p><a class="piece-enquire" href={`/contact?collection=${slug}&garment=${encodeURIComponent(piece.title)}`}>ENQUIRE ABOUT THIS PIECE <span>↗</span></a>
         </article>)}
       </div>

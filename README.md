@@ -35,5 +35,8 @@ npm run dev
 - Remixa is the intended display family. The supplied archive's accompanying licence states personal use only; production web use requires the appropriate web licence.
 - Editorial imagery currently references Unsplash-hosted images and should be reviewed for final asset selection and licensing before commercial use.
 
+## Quality checks
+GitHub Actions runs `npm run check` and `npm run build` on pushes and pull requests targeting `main`.
+
 ## Notes
 The contact form is a front-end concept and opens the visitor's email application. It does not store or submit enquiries to a backend.

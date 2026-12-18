@@ -12,6 +12,10 @@ const { title = "WAKANDA STITCHES — Modern African Luxury", description = "Mod
     <meta name="theme-color" content="#f1eee6" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content={description} />
+    <style is:global>
+      .skip-link{position:fixed;top:1rem;left:1rem;z-index:1000;padding:.85rem 1rem;background:var(--ink);color:var(--ivory);font-size:.75rem;transform:translateY(-180%);transition:transform .2s}
+      .skip-link:focus{transform:translateY(0)}
+    </style>
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -20,8 +24,9 @@ const { title = "WAKANDA STITCHES — Modern African Luxury", description = "Mod
     <title>{title}</title>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <SiteNav client:load />
-    <slot />
+    <div id="main-content"><slot /></div>
     <SiteFooter />
     <script>
       import { gsap } from "gsap";

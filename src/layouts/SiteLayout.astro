@@ -12,12 +12,41 @@ const { title = "WAKANDA STITCHES — Modern African Luxury", description = "Mod
     <meta name="theme-color" content="#f1eee6" />
     <meta name="description" content={description} />
     <link rel="preconnect" href="https://images.unsplash.com" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <title>{title}</title>
   </head>
   <body>
     <SiteNav client:load />
     <slot />
     <SiteFooter />
+    <script>
+      import { gsap } from "gsap";
+      import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const animatePage = () => {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reducedMotion) return;
+
+        gsap.from(".hero-meta", { opacity: 0, y: 12, duration: 0.7, ease: "power2.out" });
+        gsap.from(".hero-title-row > *", { opacity: 0, y: 34, duration: 0.9, stagger: 0.12, delay: 0.08, ease: "power3.out" });
+        gsap.from(".hero-frame", { opacity: 0, y: 28, duration: 1, delay: 0.25, ease: "power3.out" });
+
+        const revealTargets = gsap.utils.toArray<HTMLElement>(
+          ".intro-grid, .story-card, .craft-copy, .collection-row, .about-copy, .about-values > div, .steps article, .contact-copy, .enquiry-form"
+        );
+        revealTargets.forEach((element) => {
+          gsap.from(element, {
+            opacity: 0,
+            y: 28,
+            duration: 0.8,
+            ease: "power2.out",
+            scrollTrigger: { trigger: element, start: "top 88%", once: true }
+          });
+        });
+      };
+
+      document.addEventListener("astro:page-load", animatePage);
+    </script>
   </body>
 </html>

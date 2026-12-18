@@ -1,0 +1,24 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+export function getStaticPaths(){return [
+ {params:{slug:"menswear"},props:{name:"Menswear",intro:"A confident expression of Nigerian identity.",text:"From the architectural sweep of the agbada to the precision of a beautifully cut senator set, our menswear honours the codes of traditional dressing while giving them a distinctly contemporary point of view.",image:"photo-1617137968427-85924c800a22",pieces:["The Agbada","The Senator","Modern Native","Ceremonial Sets"]}},
+ {params:{slug:"womenswear"},props:{name:"Womenswear",intro:"Elegance with its own point of view.",text:"Expressive silhouettes, considered proportions and a deep appreciation for the artistry of Nigerian textiles. Designed for women who make every room their own.",image:"photo-1534528741775-53994a69daeb",pieces:["Occasion Gowns","Contemporary Two-Piece","Aso-Oke Statements","Bespoke Separates"]}},
+ {params:{slug:"occasionwear"},props:{name:"Occasionwear",intro:"For the moments that become memories.",text:"Wedding celebrations, milestone gatherings and the beautiful theatre of dressing up. These are statement pieces made with ceremony, detail and lasting presence in mind.",image:"photo-1539109136881-3be0616acf4b",pieces:["Traditional Wedding","Reception Looks","Celebration Sets","Heirloom Pieces"]}}
+]}
+const {name,intro,text,image,pieces}=Astro.props;
+---
+<SiteLayout title={`${name} — WAKANDA STITCHES`}>
+<main>
+<section class="collection-hero page-gutter"><p class="eyebrow">WAKANDA COLLECTIONS / {name.toUpperCase()}</p><h1 class="display-type">{name}<i>.</i></h1><p class="collection-intro">{intro}</p><div class="collection-visual"><img src={`https://images.unsplash.com/${image}?auto=format&fit=crop&w=2200&q=88`} alt={name+" fashion editorial"} /><span>THE WAKANDA EDIT / 2026</span></div></section>
+<section class="collection-story page-gutter"><div><p class="eyebrow">THE DESIGN LANGUAGE</p><h2 class="display-type">A CULTURE<br />OF <i>DETAIL.</i></h2></div><div><p>{text}</p><a href="/contact" class="text-link">ENQUIRE ABOUT THIS COLLECTION ↗</a></div></section>
+<section class="piece-list page-gutter"><p class="eyebrow">EXPLORE THE LANGUAGE</p>{pieces.map((piece,i)=><div class="piece"><span>0{i+1}</span><h3>{piece}</h3><span>MADE TO MEASURE</span></div>)}</section>
+<section class="collection-end page-gutter"><h2 class="display-type">MADE FOR<br /><i>YOUR MOMENT.</i></h2><a href="/contact" class="text-link">BEGIN A BESPOKE CONVERSATION ↗</a></section>
+</main>
+</SiteLayout>
+<style>
+.collection-hero{padding-top:4rem}.collection-hero h1{font-size:clamp(5rem,14vw,13rem);line-height:.8;margin:2rem 0;letter-spacing:-.07em}.collection-hero h1 i,.collection-story h2 i,.collection-end h2 i{font:italic 400 .88em Georgia,serif}.collection-intro{font:italic 1.3rem Georgia,serif;max-width:350px;margin:0 0 2.5rem 40%}.collection-visual{height:clamp(420px,60vw,760px);position:relative;overflow:hidden;background:#ddd}.collection-visual img{width:100%;height:100%;object-fit:cover}.collection-visual span{position:absolute;bottom:1.3rem;left:1.3rem;color:white;font-size:.56rem;letter-spacing:.15em}
+.collection-story{display:grid;grid-template-columns:1fr 1fr;gap:8vw;padding-top:8rem;padding-bottom:8rem}.collection-story h2{font-size:clamp(4rem,8vw,8rem);line-height:.82;margin:2rem 0}.collection-story>div:last-child{align-self:end;max-width:420px}.collection-story>div:last-child p{font:italic 1.2rem/1.6 Georgia,serif;color:#5e6058;margin-bottom:2rem}
+.piece-list{padding-top:3rem;padding-bottom:7rem;background:#e9e5dc}.piece-list>.eyebrow{padding:2rem 0}.piece{display:grid;grid-template-columns:70px 1fr 180px;align-items:center;border-top:1px solid var(--line);padding:1.6rem 0}.piece:last-child{border-bottom:1px solid var(--line)}.piece span{font-size:.58rem;letter-spacing:.12em}.piece h3{font:italic clamp(1.5rem,3vw,2.5rem) Georgia,serif;margin:0}.piece span:last-child{text-align:right;color:#777}
+.collection-end{padding-top:8rem;padding-bottom:9rem}.collection-end h2{font-size:clamp(4.5rem,10vw,10rem);line-height:.82;margin:0 0 3rem}
+@media(max-width:650px){.collection-hero{padding-top:3rem}.collection-hero h1{font-size:clamp(4.8rem,18vw,7rem)}.collection-intro{margin-left:0}.collection-visual{height:520px}.collection-story{grid-template-columns:1fr;gap:2rem;padding-top:5rem;padding-bottom:5rem}.piece{grid-template-columns:38px 1fr}.piece span:last-child{display:none}.collection-end{padding-top:5rem;padding-bottom:6rem}}
+</style>

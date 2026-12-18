@@ -1,0 +1,17 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+<SiteLayout title="Our Story — WAKANDA STITCHES">
+<main class="page-gutter about-page">
+  <p class="eyebrow">THE HOUSE / OUR STORY</p><h1 class="display-type">ROOTED IN<br /><i>WHO WE ARE.</i></h1>
+  <div class="about-hero"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=2000&q=88" alt="Fashion editorial portrait celebrating contemporary style" /><span>AN AFRICAN POINT OF VIEW.</span></div>
+  <section class="about-copy"><p class="eyebrow">A LIVING TRADITION</p><h2 class="display-type">THE PAST IS<br />NOT BEHIND US.<br /><i>IT IS IN EVERY THREAD.</i></h2><div><p class="lead">Wakanda Stitches is a contemporary Nigerian fashion house built around a simple belief: heritage is not something to preserve behind glass. It is something to live, reinterpret and carry forward.</p><p>Our work draws from the visual language of Nigerian dressing — the dignity of the agbada, the texture of aso-oke, the ceremony of lace, the expressive energy of print. We approach these references with respect and curiosity, creating garments that feel grounded without feeling bound by convention.</p><p>We believe luxury is found in intention: in the fit that feels inevitable, the finish that rewards a closer look, and the confidence that comes from wearing something made with you in mind.</p></div></section>
+  <section class="about-values"><div><span>01</span><h3>HERITAGE</h3><p>Culture is our foundation, not a motif.</p></div><div><span>02</span><h3>CRAFT</h3><p>Every construction choice has a purpose.</p></div><div><span>03</span><h3>INDIVIDUALITY</h3><p>The person comes before the garment.</p></div></section>
+</main>
+</SiteLayout>
+<style>
+.about-page{padding-top:4rem;padding-bottom:8rem}.about-page>h1{font-size:clamp(5rem,13vw,12rem);line-height:.78;margin:2rem 0 3rem;letter-spacing:-.07em}.about-page>h1 i,.about-copy h2 i{font:italic 400 .85em Georgia,serif}.about-hero{height:clamp(430px,58vw,730px);position:relative;overflow:hidden}.about-hero img{width:100%;height:100%;object-fit:cover;object-position:center 30%}.about-hero span{position:absolute;bottom:1.3rem;left:1.3rem;color:white;font-size:.58rem;letter-spacing:.15em}
+.about-copy{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding:9rem 0}.about-copy h2{font-size:clamp(3.3rem,6.4vw,6.5rem);line-height:.86;margin:2rem 0}.about-copy>div{align-self:end;max-width:500px}.about-copy p{font-size:.84rem;line-height:1.85;color:#65665e}.about-copy p.lead{font:italic 1.35rem/1.5 Georgia,serif;color:var(--ink)}
+.about-values{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;border-top:1px solid var(--line);padding-top:2rem}.about-values span{font-size:.6rem;color:var(--forest)}.about-values h3{font-size:.75rem;letter-spacing:.14em;margin:2rem 0 .7rem}.about-values p{font:italic 1rem Georgia,serif;color:#696b63}
+@media(max-width:700px){.about-page{padding-top:3rem}.about-page>h1{font-size:clamp(4.6rem,17vw,7rem)}.about-hero{height:520px}.about-copy{grid-template-columns:1fr;gap:1rem;padding:5rem 0}.about-copy h2{font-size:clamp(3.2rem,12vw,5rem)}.about-values{grid-template-columns:1fr;gap:1rem}.about-values>div{border-bottom:1px solid var(--line);padding-bottom:1rem}.about-values h3{margin:1rem 0 .5rem}}
+</style>

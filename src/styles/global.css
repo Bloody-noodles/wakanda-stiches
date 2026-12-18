@@ -1,3 +1,46 @@
+@font-face {
+  font-family: "Remixa Test";
+  src: url("../../RemixaTest-Light-BF649a5c11e5270.otf") format("opentype");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Remixa Test";
+  src: url("../../RemixaTest-Regular-BF649a5c12202eb.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Remixa Test";
+  src: url("../../RemixaTest-Medium-BF649a5c122165d.otf") format("opentype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Remixa Test";
+  src: url("../../RemixaTest-Semibold-BF649a5c1233077.otf") format("opentype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Remixa Test";
+  src: url("../../RemixaTest-Bold-BF649a5c11cf16c.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Remixa Test";
+  src: url("../../RemixaTest-Black-BF649a5c11b4c7e.otf") format("opentype");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
 @import "tailwindcss";
 
 :root {
@@ -13,7 +56,7 @@
   --line: rgba(23, 27, 60, 0.16);
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --sans: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --display: "Oswald", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --display: "Remixa Test", "Helvetica Neue", Arial, sans-serif;
   font-family: var(--sans);
   background: var(--ivory);
   color: var(--ink);
@@ -39,7 +82,7 @@ button, input, textarea, select { font: inherit; }
 
 .display-type {
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.055em;
   text-wrap: balance;
 }

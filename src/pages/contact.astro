@@ -11,34 +11,60 @@ import SiteLayout from "../layouts/SiteLayout.astro";
     <label>Phone / WhatsApp <span class="field-note">OPTIONAL</span><input name="phone" type="tel" autocomplete="tel" placeholder="+234 ..." /></label>
     <label>What are you looking for?<select id="enquiry-type" name="enquiry" required><option value="">Select an enquiry</option><optgroup label="Menswear"><option value="The Agbada">The Agbada</option><option value="The Senator Set">The Senator Set</option><option value="The Wedding Edit">The Wedding Edit</option><option value="The Yoruba Agbada">The Yoruba Agbada</option><option value="The Contemporary Kaftan">The Contemporary Kaftan</option></optgroup><optgroup label="Womenswear"><option value="The Occasion Gown">The Occasion Gown</option><option value="The Aso-Oke Statement">The Aso-Oke Statement</option><option value="The Modern Two-Piece">The Modern Two-Piece</option><option value="Iro and Bùbá">Iro and Bùbá</option><option value="The Adire Set">The Adire Set</option></optgroup><optgroup label="Occasionwear"><option value="Traditional Wedding">Traditional Wedding</option><option value="The Reception Look">The Reception Look</option><option value="The Heirloom Piece">The Heirloom Piece</option><option value="The Aso-Oke Groom">The Aso-Oke Groom</option><option value="The Family Ensemble">The Family Ensemble</option></optgroup><option value="General enquiry">General enquiry</option></select></label>
     <input type="hidden" id="collection-name" name="collection" />
-    <label>Occasion date <span class="field-note">OPTIONAL</span><input name="occasion_date" type="date" /></label>
+    <label for="occasion-date">Occasion date <span class="field-note">OPTIONAL</span><input id="occasion-date" name="occasion_date" type="date" /></label>
     <label>Consultation preference<select name="consultation"><option value="To be discussed">To be discussed</option><option value="In person — Lagos">In person — Lagos</option><option value="Remote / video call">Remote / video call</option></select></label>
-    <label>Tell us a little more<textarea name="message" rows="4" placeholder="The occasion, the vision, the details..."></textarea></label>
-    <button type="submit">PREPARE MY ENQUIRY <span>↗</span></button><small>This concept form prepares an email in your email application. Nothing is sent automatically or stored on this demo website.</small>
+    <label for="enquiry-message">Tell us a little more<textarea id="enquiry-message" name="message" rows="4" placeholder="The occasion, the vision, the details..."></textarea></label>
+    <button type="submit">PREPARE MY ENQUIRY <span>↗</span></button><small id="form-note">Your details stay in this browser until you choose to prepare the email. This concept form opens your email application; it does not send or store enquiries on this demo website.</small>
   </form></div>
 </main>
 <script>
   const params = new URLSearchParams(window.location.search);
-  const garment = params.get("garment");
-  const collection = params.get("collection");
+  const garment = params.get("garment")?.trim();
+  const collection = params.get("collection")?.trim();
   const enquiry = document.querySelector<HTMLSelectElement>("#enquiry-type");
   const collectionField = document.querySelector<HTMLInputElement>("#collection-name");
-  const message = document.querySelector<HTMLTextAreaElement>(".enquiry-form textarea");
+  const message = document.querySelector<HTMLTextAreaElement>("#enquiry-message");
+  const dateField = document.querySelector<HTMLInputElement>("#occasion-date");
   const form = document.querySelector<HTMLFormElement>(".enquiry-form");
 
-  if (garment && enquiry && Array.from(enquiry.options).some((option) => option.value === garment)) {
-    enquiry.value = garment;
-    if (message && !message.value) message.value = `I'm interested in the ${garment}. I'd like to discuss the design, fabric and fitting process.`;
+  // Keep direct garment enquiries intact, even when a future collection adds a new piece.
+  if (garment && enquiry) {
+    let option = Array.from(enquiry.options).find((item) => item.value.toLowerCase() === garment.toLowerCase());
+    if (!option) {
+      option = new Option(garment, garment, true, true);
+      enquiry.add(option);
+    }
+    enquiry.value = option.value;
+    if (message && !message.value) {
+      message.value = `I'm interested in the ${garment}. I'd like to discuss the design, fabric and fitting process.`;
+    }
   }
-  if (collectionField && collection && ["menswear", "womenswear", "occasionwear"].includes(collection)) {
-    collectionField.value = collection;
+
+  const collectionNames: Record<string, string> = {
+    menswear: "Menswear",
+    womenswear: "Womenswear",
+    occasionwear: "Occasionwear"
+  };
+  if (collectionField && collection && collectionNames[collection.toLowerCase()]) {
+    collectionField.value = collectionNames[collection.toLowerCase()];
+  }
+
+  // Date inputs use local calendar dates, avoiding UTC date shifts for visitors.
+  if (dateField) {
+    const today = new Date();
+    const localToday = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, "0"), String(today.getDate()).padStart(2, "0")].join("-");
+    dateField.min = localToday;
   }
 
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
+
     const values = new FormData(form);
-    const lines = Array.from(values.entries()).map(([key, value]) => `${key.replaceAll("_", " ")}: ${String(value).trim() || "Not specified"}`);
+    const lines = Array.from(values.entries()).map(([key, value]) => {
+      const label = key.replaceAll("_", " ").replace(/^./, (letter) => letter.toUpperCase());
+      return `${label}: ${String(value).trim() || "Not specified"}`;
+    });
     const subject = encodeURIComponent(`WAKANDA STITCHES consultation — ${values.get("enquiry")}`);
     const body = encodeURIComponent(lines.join("\n"));
     window.location.href = `mailto:hello@wakandastitches.com?subject=${subject}&body=${body}`;
@@ -46,6 +72,6 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 </script>
 </SiteLayout>
 <style>
-.contact-page{padding-top:4rem;padding-bottom:9rem}.contact-page h1{font-size:clamp(5rem,13vw,12rem);line-height:.77;margin:2.5rem 0 5rem;letter-spacing:-.07em}.contact-page h1 i{font:italic 400 .86em var(--serif),serif}.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:10vw}.contact-copy{max-width:340px}.contact-copy .lead{font:italic 1.35rem/1.5 var(--serif),serif;margin:0 0 3rem}.contact-detail{border-top:1px solid var(--line);padding:1rem 0}.contact-detail span{font-size:.55rem;letter-spacing:.14em;color:#777}.contact-detail p{font-size:.8rem}.enquiry-form{display:grid;gap:1.5rem}.enquiry-form label{display:grid;gap:.7rem;font-size:.62rem;letter-spacing:.08em}.field-note{display:inline;color:#85857c;font-size:.5rem;letter-spacing:.12em}.enquiry-form input,.enquiry-form select,.enquiry-form textarea{width:100%;border:0;border-bottom:1px solid rgba(23,27,60,.3);background:transparent;border-radius:0;padding:.75rem 0;font:italic 1rem var(--serif),serif;color:var(--ink);outline:none}.enquiry-form input:focus,.enquiry-form select:focus,.enquiry-form textarea:focus{border-color:var(--forest)}.enquiry-form textarea{resize:vertical}.enquiry-form button{justify-self:start;border:0;background:var(--ink);color:var(--ivory);padding:1.1rem 1.4rem;font-size:.58rem;letter-spacing:.14em;cursor:pointer}.enquiry-form button span{margin-left:2rem}.enquiry-form small{font-size:.62rem;line-height:1.5;color:#777}
+.contact-page{padding-top:4rem;padding-bottom:9rem}.contact-page h1{font-size:clamp(5rem,13vw,12rem);line-height:.77;margin:2.5rem 0 5rem;letter-spacing:-.07em}.contact-page h1 i{font:italic 400 .86em var(--serif),serif}.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:10vw}.contact-copy{max-width:340px}.contact-copy .lead{font:italic 1.35rem/1.5 var(--serif),serif;margin:0 0 3rem}.contact-detail{border-top:1px solid var(--line);padding:1rem 0}.contact-detail span{font-size:.55rem;letter-spacing:.14em;color:#777}.contact-detail p{font-size:.8rem}.enquiry-form{display:grid;gap:1.5rem}.enquiry-form label{display:grid;gap:.7rem;font-size:.62rem;letter-spacing:.08em}.field-note{display:inline;color:#85857c;font-size:.5rem;letter-spacing:.12em}.enquiry-form input,.enquiry-form select,.enquiry-form textarea{width:100%;border:0;border-bottom:1px solid rgba(23,27,60,.3);background:transparent;border-radius:0;padding:.75rem 0;font:italic 1rem var(--serif),serif;color:var(--ink);outline:none}.enquiry-form input:focus-visible,.enquiry-form select:focus-visible,.enquiry-form textarea:focus-visible{outline:2px solid var(--forest);outline-offset:4px;border-color:var(--forest)}.enquiry-form textarea{resize:vertical}.enquiry-form button{justify-self:start;border:0;background:var(--ink);color:var(--ivory);padding:1.1rem 1.4rem;font-size:.58rem;letter-spacing:.14em;cursor:pointer}.enquiry-form button span{margin-left:2rem}.enquiry-form small{font-size:.62rem;line-height:1.5;color:#777}
 @media(max-width:700px){.contact-page{padding-top:3rem}.contact-page h1{font-size:clamp(4.4rem,16vw,7rem);margin-bottom:3rem}.contact-grid{grid-template-columns:1fr;gap:4rem}.contact-copy .lead{font-size:1.2rem}}
 </style>

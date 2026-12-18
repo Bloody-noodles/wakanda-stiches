@@ -7,10 +7,13 @@
   --ivory: #f1eee6;
   --paper: #e8e3d8;
   --muted: #77766f;
+  --clay: #956b52;
+  --brass: #aa8d5e;
+  --surface: #e9e5dc;
   --line: rgba(23, 27, 60, 0.16);
-  --serif: Georgia, "Times New Roman", serif;
-  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --display: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display: "Oswald", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   font-family: var(--sans);
   background: var(--ivory);
   color: var(--ink);
@@ -35,8 +38,8 @@ button, input, textarea, select { font: inherit; }
 }
 
 .display-type {
-  font-family: "Remixa", var(--display);
-  font-weight: 700;
+  font-family: var(--display);
+  font-weight: 600;
   letter-spacing: -0.055em;
   text-wrap: balance;
 }
@@ -65,3 +68,9 @@ button, input, textarea, select { font: inherit; }
     scroll-behavior: auto !important;
   }
 }
+
+
+/* House art direction: restrained ink, forest, warm paper and aged brass. */
+::selection { color: var(--ivory); background: var(--clay); }
+.eyebrow { text-transform: uppercase; }
+img { background: var(--surface); }

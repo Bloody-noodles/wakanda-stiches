@@ -1,83 +1,48 @@
 ---
-import "../styles/global.css";
-
-const navigation = [
-  { label: "Collections", href: "/collections" },
-  { label: "Bespoke", href: "/bespoke" },
-  { label: "Our Story", href: "/about" },
+import SiteLayout from "../layouts/SiteLayout.astro";
+const stories = [
+  { number: "01", title: "The Modern Agbada", text: "A new language for a timeless silhouette.", href: "/collections/menswear", image: "photo-1617137968427-85924c800a22" },
+  { number: "02", title: "The Art of Occasion", text: "Pieces made to hold a room — and a memory.", href: "/collections/occasionwear", image: "photo-1539109136881-3be0616acf4b" },
+  { number: "03", title: "Women of Form", text: "Sculptural, expressive, sophisticated.", href: "/collections/womenswear", image: "photo-1534528741775-53994a69daeb" }
 ];
 ---
-
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f1eee6" />
-    <meta name="description" content="Wakanda Stitches — Modern African luxury and contemporary couture, rooted in Nigerian craftsmanship." />
-    <title>WAKANDA STITCHES — Modern African Luxury</title>
-  </head>
-  <body>
-    <header class="site-header page-gutter">
-      <a class="wordmark display-type" href="/" aria-label="Wakanda Stitches home">WAKANDA<br />STITCHES<span>®</span></a>
-      <nav aria-label="Main navigation">
-        {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
-      </nav>
-      <a class="header-cta" href="/contact">Book a consultation <span>↗</span></a>
-    </header>
-
-    <main>
-      <section class="hero page-gutter">
-        <div class="hero-kicker"><span></span> NIGERIAN CRAFT · CONTEMPORARY FORM</div>
-        <div class="hero-heading">
-          <h1 class="display-type">MADE OF<br /><em>HERITAGE.</em></h1>
-          <p class="hero-note">A considered expression of African identity. Tailored with intention, shaped by culture, made for the now.</p>
-        </div>
-        <div class="hero-image" role="img" aria-label="Editorial fashion campaign image placeholder">
-          <div class="image-index">01 / THE WAKANDA EDIT</div>
-          <div class="image-caption"><span>ROOTED IN CULTURE.</span><span>BUILT FOR TOMORROW.</span></div>
-          <div class="image-credit">CAMPAIGN IMAGE TO BE ART-DIRECTED</div>
-        </div>
-        <div class="hero-bottom">
-          <span>MODERN AFRICAN LUXURY</span>
-          <span class="hero-bottom-center">CRAFTED IN NIGERIA</span>
-          <a href="/collections">EXPLORE THE COLLECTIONS <span>↓</span></a>
-        </div>
-      </section>
-    </main>
-  </body>
-</html>
-
+<SiteLayout>
+  <main>
+    <section class="hero page-gutter">
+      <div class="hero-meta"><span><i></i> NIGERIAN CRAFT · CONTEMPORARY FORM</span><span>EST. MMXXIV — LAGOS, NIGERIA</span></div>
+      <div class="hero-title-row"><h1 class="display-type">MADE OF<br /><em>HERITAGE.</em></h1><p class="hero-note">A considered expression of African identity. Tailored with intention, shaped by culture, made for the now.</p></div>
+      <a class="hero-frame" href="/collections" aria-label="Explore the Wakanda Stitches collections">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2200&q=88" alt="Fashion editorial portrait in a sculptural contemporary outfit" fetchpriority="high" />
+        <div class="frame-shade"></div><span class="frame-index">01 / THE WAKANDA EDIT</span><span class="frame-stamp">A NEW<br />AFRICAN<br /><i>POISE.</i></span><span class="frame-bottom">ROOTED IN CULTURE.</span><span class="frame-bottom right">BUILT FOR TOMORROW.</span><span class="frame-cta">EXPLORE THE COLLECTIONS <b>↗</b></span>
+      </a>
+      <div class="hero-foot"><span>MODERN AFRICAN LUXURY</span><span>CRAFTED IN NIGERIA</span><span>01 — 04</span></div>
+    </section>
+    <section class="intro page-gutter">
+      <p class="eyebrow">01 / A HOUSE WITH A POINT OF VIEW</p>
+      <div class="intro-grid"><h2 class="display-type">WE DON'T<br />FOLLOW <i>FORM.</i><br />WE GIVE IT<br /><i>MEANING.</i></h2><div class="intro-copy"><p class="lead">Clothing is more than what we wear. It is memory, identity, ceremony — a language passed from one generation to the next.</p><p>Wakanda Stitches brings the richness of Nigerian dressmaking into conversation with a modern design sensibility. Every line has a reason. Every detail has a place. Every piece begins with the person who will wear it.</p><a class="text-link" href="/about">DISCOVER OUR HOUSE <span>↗</span></a></div></div>
+    </section>
+    <section class="collections page-gutter">
+      <div class="section-heading"><div><p class="eyebrow">02 / THE WARDROBE</p><h2 class="display-type">DRESSED WITH<br /><i>INTENTION.</i></h2></div><a class="text-link" href="/collections">VIEW ALL COLLECTIONS <span>↗</span></a></div>
+      <div class="story-grid">{stories.map((story) => <a class="story-card" href={story.href}><div class="story-image"><img src={`https://images.unsplash.com/${story.image}?auto=format&fit=crop&w=1000&q=85`} alt={story.title} loading="lazy" /><span>{story.number}</span></div><div class="story-info"><div><h3>{story.title}</h3><p>{story.text}</p></div><b>↗</b></div></a>)}</div>
+    </section>
+    <section class="craft-band">
+      <div class="craft-image"><img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=1500&q=85" alt="Close detail of richly textured textile and tailoring" loading="lazy" /></div>
+      <div class="craft-copy"><p class="eyebrow">03 / THE HAND BEHIND THE WORK</p><h2 class="display-type">MADE BY<br /><i>HAND.</i><br />WORN WITH<br />PURPOSE.</h2><p>From the first conversation to the final fitting, bespoke is a collaboration. We listen, interpret, cut, shape and refine — until the garment feels like it could belong to no one else.</p><a class="light-link" href="/bespoke">THE BESPOKE EXPERIENCE <span>↗</span></a></div>
+    </section>
+    <section class="closing page-gutter"><p class="eyebrow">YOUR STORY. YOUR MEASURE.</p><h2 class="display-type">LET'S MAKE<br /><i>IT YOURS.</i></h2><a class="closing-link" href="/contact">BOOK A PRIVATE CONSULTATION <span>↗</span></a></section>
+  </main>
+</SiteLayout>
 <style>
-  .site-header { min-height: 104px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; border-bottom: 1px solid var(--line); }
-  .wordmark { font-size: 1.05rem; line-height: .83; }
-  .wordmark span { font: 500 .48rem Arial, sans-serif; vertical-align: top; margin-left: .2rem; }
-  nav { display: flex; gap: clamp(1.5rem, 4vw, 4.5rem); font-size: .72rem; }
-  nav a, .header-cta { transition: opacity .2s ease; }
-  nav a:hover, .header-cta:hover { opacity: .55; }
-  .header-cta { font-size: .72rem; border-bottom: 1px solid var(--ink); padding-bottom: .45rem; }
-  .header-cta span { margin-left: 1.2rem; }
-  .hero { padding-top: clamp(2.5rem, 5vw, 5rem); }
-  .hero-kicker { display: flex; align-items: center; gap: .65rem; font-size: .61rem; letter-spacing: .16em; }
-  .hero-kicker span { width: 7px; height: 7px; border-radius: 50%; background: var(--forest); }
-  .hero-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
-  h1 { margin: 2.1rem 0 1.5rem; font-size: clamp(5rem, 13.6vw, 13.5rem); line-height: .76; }
-  h1 em { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.09em; }
-  .hero-note { max-width: 235px; margin: 0 2vw 2rem 0; font: italic 1rem/1.45 Georgia, serif; }
-  .hero-image { position: relative; min-height: clamp(300px, 48vw, 650px); background: linear-gradient(110deg, rgba(23,27,60,.12), rgba(23,27,60,0) 55%), var(--forest); color: var(--ivory); display: flex; flex-direction: column; justify-content: space-between; padding: 1.2rem; overflow: hidden; }
-  .image-index, .image-credit { font-size: .58rem; letter-spacing: .14em; }
-  .image-caption { display: flex; justify-content: space-between; font-size: clamp(.7rem, 1.2vw, 1rem); letter-spacing: .12em; }
-  .image-credit { position: absolute; right: 1.2rem; top: 1.2rem; opacity: .65; }
-  .hero-bottom { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .58rem; letter-spacing: .12em; }
-  .hero-bottom a span { margin-left: 1.1rem; }
-  @media (max-width: 680px) {
-    .site-header { min-height: 82px; gap: 1rem; }
-    nav { display: none; }
-    .header-cta { font-size: .62rem; }
-    .hero-heading { display: block; }
-    h1 { font-size: clamp(4.3rem, 19vw, 7rem); margin-top: 2.6rem; }
-    .hero-note { margin: 2rem 0; max-width: 260px; }
-    .hero-image { min-height: 430px; }
-    .hero-bottom-center { display: none; }
-    .hero-bottom { font-size: .5rem; }
-  }
+.hero{padding-top:2.1rem}.hero-meta,.hero-foot{display:flex;justify-content:space-between;gap:1rem;font-size:.56rem;letter-spacing:.14em}.hero-meta i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--forest);margin-right:.5rem}
+.hero-title-row{display:flex;justify-content:space-between;align-items:end;gap:2rem;padding:2.8rem 0 2rem}.hero h1{font-size:clamp(5rem,13.2vw,13.2rem);line-height:.76;margin:0;letter-spacing:-.075em}.hero h1 em,.intro h2 i,.section-heading h2 i,.craft-copy h2 i,.closing h2 i{font:italic 400 .9em Georgia,serif;letter-spacing:-.09em}
+.hero-note{max-width:235px;margin:0 2vw 1rem 0;font:italic 1rem/1.5 Georgia,serif}
+.hero-frame{height:clamp(430px,58vw,760px);position:relative;display:block;overflow:hidden;background:var(--forest);color:var(--ivory)}.hero-frame img{width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}.hero-frame:hover img{transform:scale(1.025)}.frame-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,18,29,.44),transparent 65%),linear-gradient(0deg,rgba(13,18,29,.48),transparent 28%)}
+.frame-index,.frame-bottom,.frame-cta{position:absolute;font-size:.57rem;letter-spacing:.14em}.frame-index{top:1.4rem;left:1.5rem}.frame-stamp{position:absolute;left:7%;top:24%;font-size:clamp(3rem,7vw,7.8rem);line-height:.78;letter-spacing:-.06em;font-weight:700}.frame-stamp i{font:italic 400 .95em Georgia,serif}.frame-bottom{bottom:1.5rem;left:1.5rem}.frame-bottom.right{left:auto;right:1.5rem}.frame-cta{top:1.35rem;right:1.5rem;border-bottom:1px solid rgba(241,238,230,.7);padding-bottom:.5rem}.frame-cta b{margin-left:1rem}.hero-foot{padding:1.3rem 0 0}
+.intro{padding-top:clamp(7rem,12vw,12rem);padding-bottom:clamp(7rem,12vw,12rem)}.eyebrow{font-size:.57rem;letter-spacing:.17em;color:var(--forest)}.intro-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:8vw;align-items:end;margin-top:3rem}.intro h2,.section-heading h2,.craft-copy h2,.closing h2{font-size:clamp(3.8rem,8vw,8.5rem);line-height:.83;margin:0;letter-spacing:-.065em}.intro-copy{max-width:390px;padding-bottom:.5rem}.intro-copy .lead{font:italic clamp(1.2rem,2vw,1.65rem)/1.4 Georgia,serif}.intro-copy p:not(.lead){font-size:.84rem;line-height:1.8;color:#686960;margin:1.5rem 0 2rem}.text-link,.light-link{display:inline-block;font-size:.58rem;letter-spacing:.13em;border-bottom:1px solid currentColor;padding-bottom:.65rem}.text-link span,.light-link span{margin-left:1.4rem}
+.collections{padding-top:5rem;padding-bottom:8rem;background:#e9e5dc}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:3.5rem}.section-heading h2{font-size:clamp(3.4rem,7vw,7rem);margin-top:1.5rem}.story-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem}.story-card:nth-child(2){margin-top:4rem}.story-card:nth-child(3){margin-top:1.5rem}.story-image{height:clamp(300px,42vw,560px);position:relative;overflow:hidden;background:#d5d0c5}.story-image img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.story-card:hover img{transform:scale(1.04)}.story-image span{position:absolute;top:1rem;left:1rem;color:white;font-size:.65rem}.story-info{display:flex;justify-content:space-between;align-items:start;padding-top:1rem}.story-info h3{font:italic 1.3rem Georgia,serif;margin:0 0 .45rem}.story-info p{font-size:.68rem;color:#73736b;margin:0}.story-info b{font-weight:400}
+.craft-band{display:grid;grid-template-columns:1fr 1fr;background:var(--forest);color:var(--ivory);min-height:780px}.craft-image{min-height:600px}.craft-image img{width:100%;height:100%;object-fit:cover}.craft-copy{padding:clamp(3rem,7vw,7rem);align-self:center}.craft-copy .eyebrow{color:#c9d0c5}.craft-copy h2{font-size:clamp(4rem,7.5vw,7.8rem);margin:2rem 0}.craft-copy>p:not(.eyebrow){max-width:380px;font:italic 1.05rem/1.6 Georgia,serif;color:#d9ddd5;margin-bottom:2.5rem}.light-link{color:var(--ivory)}
+.closing{padding-top:clamp(7rem,12vw,12rem);padding-bottom:clamp(7rem,12vw,12rem)}.closing h2{font-size:clamp(5rem,12vw,12rem);margin:2.5rem 0}.closing-link{font-size:.62rem;letter-spacing:.14em;border-bottom:1px solid var(--ink);padding-bottom:.8rem}.closing-link span{margin-left:2rem}
+@media(max-width:760px){.hero-title-row{display:block;padding:3rem 0 1.5rem}.hero h1{font-size:clamp(4.6rem,18vw,8rem)}.hero-note{margin:2rem 0 0;max-width:280px}.hero-frame{height:580px}.frame-stamp{top:32%;font-size:clamp(3.8rem,14vw,6rem)}.frame-bottom.right{display:none}.hero-meta span:last-child,.hero-foot span:nth-child(2){display:none}.intro-grid{grid-template-columns:1fr;gap:3rem}.story-grid{grid-template-columns:1fr 1fr;gap:1rem}.story-card:nth-child(2),.story-card:nth-child(3){margin-top:0}.story-card:last-child{grid-column:1/-1;width:78%;margin-left:auto}.story-image{height:340px}.story-card:last-child .story-image{height:440px}.section-heading{align-items:start;flex-direction:column}.craft-band{grid-template-columns:1fr}.craft-image{min-height:420px;max-height:540px}.craft-copy{padding:4rem 1.5rem 5rem}.closing h2{font-size:clamp(4.5rem,17vw,8rem)}}
+@media(max-width:430px){.hero-frame{height:480px}.frame-cta{font-size:.48rem}.frame-bottom{font-size:.48rem}.story-grid{grid-template-columns:1fr}.story-card:last-child{grid-column:auto;width:100%}.story-image,.story-card:last-child .story-image{height:430px}}
+@media(prefers-reduced-motion:reduce){.hero-frame img,.story-image img{transition:none}}
 </style>

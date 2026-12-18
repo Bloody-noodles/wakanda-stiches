@@ -1,0 +1,39 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+const credits = [
+  ["McFollis", "Man in green patterned agbada", "https://unsplash.com/photos/man-in-green-patterned-agbada-ssj4bLDQ_m0", "Unsplash"],
+  ["Taiye Salawu", "Man in traditional Nigerian agbada", "https://www.pexels.com/photo/man-in-traditional-nigerian-agbada-attire-sitting-37335107/", "Pexels"],
+  ["Ayodeji Fatunla", "Man in Yoruba agbada, Lagos", "https://www.pexels.com/photo/nigerian-man-in-traditional-yoruba-attire-36690235/", "Pexels"],
+  ["Muhammad-Taha Ibrahim", "Man in rich traditional Nigerian attire", "https://www.pexels.com/photo/nigerian-man-in-traditional-agbada-attire-31485660/", "Pexels"],
+  ["Kazys Photography", "Woman in Aso-Oke", "https://www.pexels.com/photo/nigerian-woman-in-traditional-aso-oke-attire-31848944/", "Pexels"],
+  ["Kold Shots", "Yoruba attire portrait, Ado Ekiti", "https://www.pexels.com/photo/traditional-yoruba-attire-in-ado-ekiti-nigeria-36900964/", "Pexels"],
+  ["Ante Emmanuel", "Yoruba bride portrait", "https://www.pexels.com/photo/yoruba-bride-28119483/", "Pexels"],
+  ["Tim Yisa", "Nigerian bride in Adire and lace", "https://www.pexels.com/photo/traditional-nigerian-bride-in-adire-fabric-outdoors-30651376/", "Pexels"],
+  ["Taiye Salawu", "Monochrome portrait in traditional attire", "https://www.pexels.com/photo/stylish-nigerian-woman-in-traditional-attire-40252165/", "Pexels"],
+  ["Evlogia Pictures", "Traditional attire with gele and beads", "https://www.pexels.com/photo/nigerian-traditional-attire-with-gele-and-beads-36014499/", "Pexels"],
+  ["Deen Docs", "Traditional Nigerian attire detail", "https://www.pexels.com/photo/colorful-traditional-nigerian-attire-detail-31568794/", "Pexels"],
+  ["Snapshotstudio_ng", "Indigo tie-dye fabrics in Kano", "https://www.pexels.com/photo/traditional-indigo-tie-dye-fabrics-in-kano-nigeria-41635130/", "Pexels"]
+];
+---
+<SiteLayout title="Image Credits — WAKANDA STITCHES" description="Photography, type and visual asset credits for the WAKANDA STITCHES portfolio concept.">
+<main class="credits-page page-gutter">
+  <p class="eyebrow">THE DETAILS BEHIND THE IMAGES</p>
+  <h1 class="display-type">CREDIT<br /><i>WHERE IT'S DUE.</i></h1>
+  <p class="credits-intro">WAKANDA STITCHES is an independent portfolio concept. The photographs below are licensed editorial references by independent Nigerian and African photographers; they are not presented as original house campaign commissions or proof of garments produced by this fictional label.</p>
+  <section class="credits-list">
+    <div class="credits-head"><span>PHOTOGRAPHER</span><span>IMAGE / SOURCE</span></div>
+    {credits.map(([name, subject, url, source], index) => <article class="credit-row">
+      <span class="credit-number">0{index + 1}</span><strong>{name}</strong><div><p>{subject}</p><a href={url} target="_blank" rel="noreferrer">{source} · VIEW ORIGINAL ↗</a></div>
+    </article>)}
+  </section>
+  <section class="type-credit">
+    <p class="eyebrow">TYPE & DESIGN ASSETS</p>
+    <p>Oswald, DM Sans and Cormorant Garamond are used as open-licensed typefaces served through Google Fonts. Remixa Test files are present in the source repository but are not loaded on the public site because the supplied licence specifies personal use only.</p>
+  </section>
+  <a class="back-link" href="/lookbook">RETURN TO THE LOOKBOOK ↗</a>
+</main>
+</SiteLayout>
+<style>
+.credits-page{padding-top:4rem;padding-bottom:9rem}.credits-page h1{font-size:clamp(4.8rem,13vw,12rem);line-height:.78;letter-spacing:-.07em;margin:2.5rem 0}.credits-page h1 i{font:italic 400 .86em var(--serif)}.credits-intro{max-width:610px;margin:0 0 5rem 35%;font:italic 1.2rem/1.6 var(--serif);color:#64665e}.credits-head{display:grid;grid-template-columns:50px .8fr 1.2fr;padding:1rem 0;border-bottom:1px solid var(--line);font-size:.52rem;letter-spacing:.14em;color:#777}.credit-row{display:grid;grid-template-columns:50px .8fr 1.2fr;gap:1rem;align-items:start;padding:1.35rem 0;border-bottom:1px solid var(--line)}.credit-number{font-size:.56rem;color:var(--clay)}.credit-row strong{font-size:.75rem;font-weight:600}.credit-row p{margin:0 0 .45rem;font:italic 1rem var(--serif)}.credit-row a{font-size:.53rem;letter-spacing:.1em;color:var(--forest)}.type-credit{display:grid;grid-template-columns:.8fr 1.2fr;gap:2rem;padding:5rem 0 3rem}.type-credit>p:last-child{max-width:560px;font:.9rem/1.8 var(--sans);color:#686960;margin:0}.back-link{display:inline-block;border-bottom:1px solid currentColor;padding-bottom:.65rem;font-size:.56rem;letter-spacing:.14em}
+@media(max-width:700px){.credits-page{padding-top:3rem;padding-bottom:5rem}.credits-page h1{font-size:clamp(4rem,16vw,7rem)}.credits-intro{margin:0 0 3rem}.credits-head{display:none}.credit-row{grid-template-columns:30px 1fr;gap:.5rem 1rem}.credit-row>div{grid-column:2}.type-credit{grid-template-columns:1fr;gap:1rem;padding-top:3rem}}
+</style>

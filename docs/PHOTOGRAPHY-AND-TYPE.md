@@ -14,6 +14,10 @@ The visual system now prioritises Nigerian fashion and textile references over g
 - **Tim Yisa** — Nigerian bride in Adire and lace, Pexels: https://www.pexels.com/photo/traditional-nigerian-bride-in-adire-fabric-outdoors-30651376/
 - **Deen Docs** — Nigerian attire embroidery detail, Pexels: https://www.pexels.com/photo/colorful-traditional-nigerian-attire-detail-31568794/
 - **Snapshotstudio_ng** — indigo tie-dye fabrics in Kano, Pexels: https://www.pexels.com/photo/traditional-indigo-tie-dye-fabrics-in-kano-nigeria-41635130/
+- **Ayodeji Fatunla** — man in Yoruba agbada in Lagos, Pexels: https://www.pexels.com/photo/nigerian-man-in-traditional-yoruba-attire-36690235/
+- **Muhammad-Taha Ibrahim** — man in rich traditional Nigerian attire, Pexels: https://www.pexels.com/photo/nigerian-man-in-traditional-agbada-attire-31485660/
+- **Taiye Salawu** — monochrome portrait of a Nigerian woman in traditional attire, Pexels: https://www.pexels.com/photo/stylish-nigerian-woman-in-traditional-attire-40252165/
+- **Evlogia Pictures** — Nigerian traditional attire with gele and beads, Pexels: https://www.pexels.com/photo/nigerian-traditional-attire-with-gele-and-beads-36014499/
 
 Pexels and Unsplash source pages identify these photographs as free to use under their respective platform licences. Recheck each source licence and any applicable restrictions before commercial deployment.
 

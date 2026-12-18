@@ -12,6 +12,10 @@ const { title = "WAKANDA STITCHES — Modern African Luxury", description = "Mod
     <meta name="theme-color" content="#f1eee6" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://images.unsplash.com" />
     <title>{title}</title>
   </head>
@@ -47,6 +51,12 @@ const { title = "WAKANDA STITCHES — Modern African Luxury", description = "Mod
         });
       };
 
+      // Run on the first document load and on subsequent Astro navigations.
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", animatePage, { once: true });
+      } else {
+        animatePage();
+      }
       document.addEventListener("astro:page-load", animatePage);
     </script>
   </body>

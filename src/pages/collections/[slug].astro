@@ -43,7 +43,13 @@ const collections = {
 export function getStaticPaths() {
   return ["menswear", "womenswear", "occasionwear"].map((slug) => ({ params: { slug } }));
 }
-const collection = collections[Astro.params.slug];
+const slug = Astro.params.slug;
+const collection = slug ? collections[slug as keyof typeof collections] : undefined;
+
+if (!collection) {
+  throw new Error(`Unknown collection route: ${slug ?? "missing slug"}`);
+}
+
 const { name, intro, text, image, position, signature, note, material, pieces } = collection;
 ---
 <SiteLayout title={`${name} — WAKANDA STITCHES`} description={`${intro} Discover the ${name.toLowerCase()} collection by WAKANDA STITCHES, rooted in Nigerian craftsmanship and made to measure.`}>

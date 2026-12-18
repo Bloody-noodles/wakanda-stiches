@@ -18,10 +18,20 @@
   onMount(() => {
     currentPath = window.location.pathname;
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") open = false;
+      if (event.key === "Escape" && open) {
+        open = false;
+        document.querySelector<HTMLButtonElement>(".menu-toggle")?.focus();
+      }
+    };
+    const closeOnDesktop = () => {
+      if (window.innerWidth > 1080) open = false;
     };
     window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    window.addEventListener("resize", closeOnDesktop);
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+      window.removeEventListener("resize", closeOnDesktop);
+    };
   });
 
   function closeMenu() {
@@ -33,7 +43,7 @@
   <a class="wordmark display-type" href="/" aria-label="Wakanda Stitches home">WAKANDA<br />STITCHES<span>®</span></a>
   <nav id="primary-navigation" class:open aria-label="Main navigation">
     {#each links as link}
-      <a href={link.href} aria-current={currentPath === link.href ? "page" : undefined} onclick={closeMenu}>{link.label}</a>
+      <a href={link.href} aria-current={currentPath === link.href || (link.href === "/collections" && currentPath.startsWith("/collections/")) ? "page" : undefined} onclick={closeMenu}>{link.label}</a>
     {/each}
     <a class="mobile-consult" href="/contact" onclick={closeMenu}>Book a consultation ↗</a>
   </nav>
@@ -51,7 +61,7 @@
   nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
   .header-cta{border-bottom:1px solid var(--ink);padding-bottom:.5rem;white-space:nowrap}.header-cta span{margin-left:1.1rem}
   .menu-toggle,.mobile-consult{display:none}
-  @media(max-width:900px){
+  @media(max-width:1080px){
     .site-header{height:78px}.header-cta{display:none}
     .menu-toggle{display:flex;width:42px;height:42px;border:0;background:transparent;flex-direction:column;justify-content:center;gap:6px;align-items:center;cursor:pointer}
     .menu-toggle span{width:22px;height:1px;background:var(--ink);transition:transform .2s}

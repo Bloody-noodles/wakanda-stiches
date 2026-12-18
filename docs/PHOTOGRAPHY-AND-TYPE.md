@@ -13,7 +13,7 @@ The visual system now prioritises Nigerian fashion and textile references over g
 - **Ante Emmanuel** — Yoruba bride portrait, Pexels: https://www.pexels.com/photo/yoruba-bride-28119483/
 - **Tim Yisa** — Nigerian bride in Adire and lace, Pexels: https://www.pexels.com/photo/traditional-nigerian-bride-in-adire-fabric-outdoors-30651376/
 - **Deen Docs** — Nigerian attire embroidery detail, Pexels: https://www.pexels.com/photo/colorful-traditional-nigerian-attire-detail-31568794/
-- **Vurzie Kim** — traditional Nigerian attire portrait, Pexels: https://www.pexels.com/photo/31779624/
+- **Snapshotstudio_ng** — indigo tie-dye fabrics in Kano, Pexels: https://www.pexels.com/photo/traditional-indigo-tie-dye-fabrics-in-kano-nigeria-41635130/
 
 Pexels and Unsplash source pages identify these photographs as free to use under their respective platform licences. Recheck each source licence and any applicable restrictions before commercial deployment.
 

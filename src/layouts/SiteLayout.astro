@@ -1,0 +1,23 @@
+---
+import "../styles/global.css";
+import SiteNav from "../components/SiteNav.svelte";
+import SiteFooter from "../components/SiteFooter.astro";
+const { title = "WAKANDA STITCHES — Modern African Luxury", description = "Modern African luxury and contemporary couture, rooted in Nigerian craftsmanship." } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f1eee6" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <SiteNav client:load />
+    <slot />
+    <SiteFooter />
+  </body>
+</html>

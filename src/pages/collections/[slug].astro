@@ -1,7 +1,7 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 
-const collections = {
+export function getStaticPaths() {\n  const collections = {
   menswear: {
     name: "Menswear", intro: "A confident expression of Nigerian identity.",
     text: "From the architectural sweep of the agbada to the precision of a beautifully cut senator set, our menswear honours the codes of traditional dressing while giving them a distinctly contemporary point of view. Considered, assured and unmistakably rooted.",

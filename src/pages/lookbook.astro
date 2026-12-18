@@ -16,7 +16,7 @@ const chapters = [
   <section class="lookbook-index page-gutter" aria-label="Lookbook stories">
     {chapters.map((chapter) => <article class={`chapter ${chapter.className}`}>
       <a class="chapter-image" href="/collections" aria-label={`Explore collections: ${chapter.title}`}>
-        <img src={`https://images.unsplash.com/${chapter.image}?auto=format&fit=crop&w=1800&q=88`} alt={chapter.alt} loading="lazy" />
+        <img src={chapter.image.startsWith("https://") ? chapter.image : `https://images.unsplash.com/${chapter.image}?auto=format&fit=crop&w=1800&q=88`} alt={chapter.alt} loading="lazy" />
         <span class="image-number">{chapter.number} / 03</span><span class="image-open">DISCOVER THE COLLECTION ↗</span>
       </a>
       <div class="chapter-copy"><p class="eyebrow">{chapter.category}</p><h2 class="display-type">{chapter.title}<i>.</i></h2><p>{chapter.copy}</p></div>
